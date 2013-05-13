@@ -15,7 +15,7 @@ All arguments that do not start with an underscore are assumed to be object attr
 
 You can provide operators to your regular arguments by prefixing the value with one of the following (include the colon: it defines the operator)
 
-* LIKE: &pagetitle=`LIKE:xyz` would translate to pagetitle LIKE '%xyz%'
+* LIKE: `&pagetitle=\`LIKE:xyz\`` would translate to `pagetitle LIKE '%xyz%'`
 * STARTS: Matches the term to the beginning of the column LIKE 'arg%'
 * ENDS: Matches the term to the end of the column LIKE '%arg'
 * >: greater than
