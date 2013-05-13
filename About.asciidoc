@@ -1,8 +1,8 @@
-=About
+= About =
 
 *Query* is a generic tool for MODX Revolution used for querying any database collection via Snippet parameters.  It can act as a drop-in replacement for http://rtfm.modx.com/display/ADDON/getResources[getResources] when querying MODX resources, but it can also be used to query other collections (e.g. list all users, chunks, etc.).
 
-=Regular Arguments
+= Regular Arguments =
 
 All regular arguments are named after the columns in the object collection being queries. E.g.
 
@@ -11,7 +11,7 @@ All regular arguments are named after the columns in the object collection being
 
 All arguments that do not start with an underscore are assumed to be object attributes, so this makes it easy to define exactly the filters you want.
 
-=Operators
+= Operators =
 
 You can provide operators to your regular arguments by prefixing the value with one of the following (include the colon: it defines the operator)
 
@@ -26,7 +26,7 @@ You can provide operators to your regular arguments by prefixing the value with 
 * IN: will split on commas in the the argument
 * NOT_IN: will split on commas in the argument
 
-==Dual operators
+== Dual operators ==
 
 The syntax can apply multiple conditions to a single column, e.g.
 
@@ -36,8 +36,9 @@ The above example defines filters that search for pub_date=0 OR pub_date < 12345
 
 The other money-maker is using OR joins, e.g. "show me posts where the title OR the long-title are like 'xyz'".
 
-&pagetitle=`xyz`
-&longtitle=`OR:xyz`
+ &pagetitle=`xyz`
+ &longtitle=`OR:xyz`
+
 In that case, the order of the arguments would be important... consider the same matching with some "background-noise" of other filters in the mix:
 
  &template=`3`
@@ -52,7 +53,7 @@ So we need another special argument to define our grouping/parentheses, so we us
 
  &_group=`pagetitle,longtitle`
 
-=Formatting Arguments
+= Formatting Arguments =
 
 All formatting arguments are prefixed with an underscore.
 
@@ -61,7 +62,7 @@ All formatting arguments are prefixed with an underscore.
 * _tplFirst will format the first item in the result set (instead of the _tpl).
 * _tplLast will format the last item in the result set (instead of the _tpl).  If there is only a single result and both _tplFirst and _tplLast are defined, then _tplFirst is used.
 
-=Other Arguments
+= Other Arguments =
 
 * _collection -- usually "modResource" but other collections can be queried too
 * _select -- defines which fields are returned. Default: *
@@ -77,14 +78,14 @@ All formatting arguments are prefixed with an underscore.
 * _cache -- if above zero, the arguments will be fingerprinted and results will be cached for that period of time.
 * _debug -- prints debugging information back to the screen, including the SQL query, any warnings or notices, and the records found.
 
-=Examples
+= Examples =
 
 Get a list of several pages.
 
  [[Query? &id=`IN:1,2,3`]]
  
 
-= Limits
+= Limits =
 
 Query provides a syntax that aims to support the most common SQL query patterns. It does _not_ attempt to support all valid SQL groupings or operators. If the arguments here get to be too complicated to read, that's when you should consider writing your own Snippet.
 
