@@ -61,7 +61,7 @@ All formatting arguments are prefixed with an underscore.
 * *_tplWrapper* wraps the output.
 * *_tplFirst* will format the first item in the result set (instead of the _tpl).
 * *_tplLast* will format the last item in the result set (instead of the _tpl).  If there is only a single result and both _tplFirst and _tplLast are defined, then _tplFirst is used.
-* *_noResultsTpl* a Chunk displayed if there are no results from the query.
+* *_tplNoResults* a Chunk displayed if there are no results from the query.
 
 
 = Other Arguments =
