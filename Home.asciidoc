@@ -18,21 +18,21 @@ The filter arguments correspond exactly to the attribute names
 
 All control arguments begin with an underscore. 
 
-* *_object* _(optional)_: the classname of the collection being published.  Default: modResource
-* *_pkg* _(optional)_: used when querying third-party custom tables. Passed to addPackage().
-* *_tpl* _(optional)_: Chunk name used to format each row in the result set.
-* *_tplOuter* _(optional)_: Chunk name used to wrap the final result. 
-* *_limit* _(optional)_: limit the number of results returned. 
-* *_sortby* _(optional)_: Depends on the columns being queried.
-* *_sortdir* _(optional)_: Default ASC
-* *_page* _(optional)_: 
+* *_object* _(optional)_ : the classname of the collection being published.  Default: modResource
+* *_pkg* _(optional)_ : used when querying third-party custom tables. Passed to addPackage().
+* *_tpl* _(optional)_ : Chunk name used to format each row in the result set.
+* *_tplOuter* _(optional)_ : Chunk name used to wrap the final result. 
+* *_limit* _(optional)_ : limit the number of results returned. 
+* *_sortby* _(optional)_ : Depends on the columns being queried.
+* *_sortdir* _(optional)_ : Default ASC
+* *_page* _(optional)_ : 
 * *_offset* : 
-* *_sql* _(optional)_: Used to provide a raw database query. This causes the limit,offset,sortby,sortdir etc. parameters to be ignored. 
-* *_graph* _(optional)_: JSON hash used to join on related tables via http://rtfm.modx.com/xpdo/2.x/getting-started/using-your-xpdo-model/retrieving-objects/getcollectiongraph[getCollectionGraph()] 
-* *_select* _(optional)_: used to limit the columns selected and returned when querying on simple collections. Ignored when using _graph. Default: *
-* *_log_level* _(optional)_: You can optionally increase the logging level of this script. Defaults to the global System Setting.
-* *_debug* _(optional)_: return debugging information, including the raw SQL query.
-* *_json* _(optional)_: if true, will return the results as a JSON array.
+* *_sql* _(optional)_ : Used to provide a raw database query. This causes the limit,offset,sortby,sortdir etc. parameters to be ignored. 
+* *_graph* _(optional)_ : JSON hash used to join on related tables via http://rtfm.modx.com/xpdo/2.x/getting-started/using-your-xpdo-model/retrieving-objects/getcollectiongraph[getCollectionGraph()] 
+* *_select* _(optional)_ : used to limit the columns selected and returned when querying on simple collections. Ignored when using _graph. Default: *
+* *_log_level* _(optional)_ : You can optionally increase the logging level of this script. Defaults to the global System Setting.
+* *_debug* _(optional)_ : return debugging information, including the raw SQL query.
+* *_json* _(optional)_ : if true, will return the results as a JSON array.
 * *_cache* -- if above zero, the arguments will be fingerprinted and results will be cached for that period of time.
 
 = Operators =
