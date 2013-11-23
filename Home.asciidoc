@@ -56,7 +56,7 @@ You can provide operators to your filter arguments by altering the names of the 
 
 Get a list of several pages.
 
- [[Query? &id=`IN:1,2,3`]]
+ [[Query? &id:IN=`1,2,3`]]
  
 
 = Limitations =
