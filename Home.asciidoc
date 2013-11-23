@@ -1,15 +1,25 @@
 = About =
 
-*Query* is a generic tool for MODX Revolution used for querying any database collection via Snippet parameters.  It can act as a drop-in replacement for http://rtfm.modx.com/display/ADDON/getResources[getResources] when querying MODX resources, but it can also be used to query other collections (e.g. list all users, chunks, etc.).
+*Query* is a generic tool for querying collections in MODX Revolution via Snippet parameters and formatting the results, including pagination.  It can be a replacement for http://rtfm.modx.com/display/ADDON/getResources[getResources], but it can also be used to query other collections (e.g. list all users, chunks, etc.).  It can also be used to issue raw database queries for reporting.
 
-= Regular Arguments =
+= Arguments =
 
-All regular arguments are named after the columns in the object collection being queries, so the exact arguments will depend on the collection being queried. E.g. when querying MODX resources (modResource), you might see these familiar arguments:
+The parameters passed to the *Query* Snippet are of two sorts: _filters_ and _controls_.  The filter arguments are specific to the object being queried and they correspond exactly to the column names of the tables involved.  
 
- &pagetitle=`My Title` 
- &template=`IN:6,7`
+== Filter Arguments ==
 
-All arguments that do not start with an underscore are assumed to be object attributes, so this makes it easy to define exactly the filters you want.
+The filter arguments correspond exactly to the attribute names
+
+ [[Query? &pagetitle=`Home`]]
+ [[Query? &_object=`modUser` &username=`myuser`]]
+
+
+== Control Arguments ==
+
+All control arguments begin with an underscore. 
+
+* *_object* : the classname of the collection being published.  Default: modResource
+
 
 = Operators =
 
