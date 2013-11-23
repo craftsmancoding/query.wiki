@@ -1,6 +1,6 @@
 = About =
 
-*Query* is a generic tool for querying collections in MODX Revolution via Snippet parameters and formatting the results, including pagination.  It can be a replacement for http://rtfm.modx.com/display/ADDON/getResources[getResources], but it can also be used to query other collections (e.g. list all users, chunks, etc.).  It can also be used to issue raw database queries for reporting.
+*Query* is a generic tool for querying collections in MODX Revolution via Snippet parameters and formatting the results, including pagination.  It attempts to be as transparent as possible in its interactions with the xPDO Query objects, with modifications for Snippet syntax. **Query** can be a replacement for http://rtfm.modx.com/display/ADDON/getResources[getResources], but it can also be used to query other collections (e.g. list all users, chunks, etc.).  It can also be used to issue raw database queries for reporting.
 
 = Arguments =
 
@@ -18,77 +18,39 @@ The filter arguments correspond exactly to the attribute names
 
 All control arguments begin with an underscore. 
 
-* *_object* : the classname of the collection being published.  Default: modResource
-
+* *_object* _(optional)_: the classname of the collection being published.  Default: modResource
+* *_pkg* _(optional)_: used when querying third-party custom tables. Passed to addPackage().
+* *_tpl* _(optional)_: Chunk name used to format each row in the result set.
+* *_tplOuter* _(optional)_: Chunk name used to wrap the final result. 
+* *_limit* _(optional)_: limit the number of results returned. 
+* *_sortby* _(optional)_: Depends on the columns being queried.
+* *_sortdir* _(optional)_: Default ASC
+* *_page* _(optional)_: 
+* *_offset* : 
+* *_sql* _(optional)_: Used to provide a raw database query. This causes the limit,offset,sortby,sortdir etc. parameters to be ignored. 
+* *_graph* _(optional)_: JSON hash used to join on related tables via http://rtfm.modx.com/xpdo/2.x/getting-started/using-your-xpdo-model/retrieving-objects/getcollectiongraph[getCollectionGraph()] 
+* *_select* _(optional)_: used to limit the columns selected and returned when querying on simple collections. Ignored when using _graph. Default: *
+* *_log_level* _(optional)_: You can optionally increase the logging level of this script. Defaults to the global System Setting.
+* *_debug* _(optional)_: return debugging information, including the raw SQL query.
+* *_json* _(optional)_: if true, will return the results as a JSON array.
+* *_cache* -- if above zero, the arguments will be fingerprinted and results will be cached for that period of time.
 
 = Operators =
 
-You can provide operators to your regular arguments by prefixing the value with one of the following (include the colon: it defines the operator)
+You can provide operators to your filter arguments by altering the names of the parameters.  
 
 * LIKE: `&pagetitle=\`LIKE:xyz\`` would translate to `pagetitle LIKE '%xyz%'`
+* NOT_LIKE: `&pagetitle=\`LIKE:xyz\`` would translate to `pagetitle LIKE '%xyz%'`
 * STARTS: Matches the term to the beginning of the column LIKE 'arg%'
 * ENDS: Matches the term to the end of the column LIKE '%arg'
-* >: greater than
-* >=: greater than or equal to
-* <: less than
-* <=: less than or equal to
-* !=: not equal
+* GT: greater than
+* GTE: greater than or equal to
+* LT: less than
+* LTE: less than or equal to
+* NE: not equal
 * IN: will split on commas in the the argument
 * NOT_IN: will split on commas in the argument
 
-== Dual operators ==
-
-The syntax can apply multiple conditions to a single column, e.g.
-
- &pub_date=`0:OR:<:123456`
-
-The above example defines filters that search for pub_date=0 OR pub_date < 123456.
-
-The other money-maker is using OR joins, e.g. "show me posts where the title OR the long-title are like 'xyz'".
-
- &pagetitle=`xyz`
- &longtitle=`OR:xyz`
-
-In that case, the order of the arguments would be important... consider the same matching with some "background-noise" of other filters in the mix:
-
- &template=`3`
- &pagetitle=`xyz`
- &longtitle=`OR:xyz`
- &parent=`5`
-
-It's not clear how the arguments should be grouped, but what we want is this:
-
-template=3 AND (pagetitle=xyz OR longtitle=xyz) AND parent=5
-So we need another special argument to define our grouping/parentheses, so we use the &_group
-
- &_group=`pagetitle,longtitle`
-
-= Formatting Arguments =
-
-All formatting arguments are prefixed with an underscore.
-
-* *_tpl* formates each row in the result set.
-* *_tplWrapper* wraps the output.
-* *_tplFirst* will format the first item in the result set (instead of the _tpl).
-* *_tplLast* will format the last item in the result set (instead of the _tpl).  If there is only a single result and both _tplFirst and _tplLast are defined, then _tplFirst is used.
-* *_tplNoResults* a Chunk displayed if there are no results from the query.
-
-
-= Other Arguments =
-
-* *_collection* -- usually "modResource" but other collections can be queried too
-* *_select* -- defines which fields are returned. Default: *
-* *_group* -- comma-separated list of argument names, used to group terms parenthetically. Multiple groups can be specified with a semi-colon.
-* *_sortby* -- which column(s) to sort by
-* *_sortdir* -- ASC or DESC
-* *_limit* -- limits the result count, or if pagination is enabled, will also define the results per page.
-* *_offset* -- integer offset
-* *_parse* -- list arguments whose strings should be JSON decoded
-* *_paginate* -- boolean, enables pagination of result sets.
-* *_get* -- read values out of $_GET (dangerous!!!)
-* *_post* -- read values out of $_POST (dangerous!!!)
-* *_cache* -- if above zero, the arguments will be fingerprinted and results will be cached for that period of time.
-* *_debug* -- prints debugging information back to the screen, including the SQL query, any warnings or notices, and the records found.
 
 = Examples =
 
@@ -97,6 +59,6 @@ Get a list of several pages.
  [[Query? &id=`IN:1,2,3`]]
  
 
-= Limits =
+= Limitations =
 
-Query provides a syntax that aims to support the most common SQL query patterns. It does _not_ attempt to support all valid SQL groupings or operators. If the arguments here get to be too complicated to read, that's when you should consider writing your own Snippet.
+**Query** provides a syntax that aims to support the most common SQL query patterns. It does _not_ attempt to support all valid SQL groupings or operators. If the arguments here get to be too complicated to read, that's when you should consider writing your own Snippet.
