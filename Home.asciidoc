@@ -56,6 +56,9 @@ Get a list of several pages.
 
  [[Query? &id:IN=`1,2,3`]]
  
+Get a list of users including their email addresses:
+
+[[!Query? &_object=`modUser` &_graph=`{"Profile":{}}` &_select=`id,username,Profile.email` &username:LIKE=`%test%`]]
 
 = Limitations =
 
