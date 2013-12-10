@@ -38,8 +38,8 @@ All control arguments begin with an underscore.
 
 You can provide operators to your filter arguments by altering the names of the parameters.  
 
-* LIKE: &pagetitle:LIKE=\`xyz\` would translate to pagetitle LIKE '%xyz%'
-* NOT_LIKE: &pagetitle:NOT_LIKE=\`xyz\` would translate to pagetitle NOT LIKE '%xyz%'
+* LIKE: &pagetitle:LIKE=\`xyz` would translate to pagetitle LIKE \'%xyz%'
+* NOT_LIKE: &pagetitle:NOT_LIKE=\`xyz` would translate to pagetitle NOT LIKE \'%xyz%'
 * STARTS_WITH: maps to like, but quotes input as 'value%'
 * ENDS_WITH: maps to like, but quotes input as '%value'
 * GT: greater than
@@ -61,7 +61,7 @@ Find users whose usernames begin with "B":
 
     [[!Query? &_object=`modUser` &username:STARTS_WITH=`b`]]
     
-Paginate all manager events whose names begin with "namespace" and set a URL trigger to listen for +$_GET['d'] +to trigger
+Paginate all manager events whose names begin with "namespace" and set a URL trigger to listen for $_GET['d']  to trigger
 debugging information:
 
     [[!Query? &_object=`modManagerLog` &_limit=`10` &action:STARTS_WITH=`namespace` &_debug=`d:get=0`]]  
