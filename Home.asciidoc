@@ -50,6 +50,26 @@ You can provide operators to your filter arguments by altering the names of the 
 * IN: will split on commas in the the argument
 * NOT_IN: will split on commas in the argument
 
+== Input Value Modifiers ==
+
+Inspired by MODX's Output Filters (see http://goo.gl/bSzfwi), the Query Snippet supports dynamic inputs via its own "value modifiers" that mimic the syntax used by MODX for its output filters (aka "output modifiers).  This is useful for building search forms or enabling pagination.  
+
+For example, you can change the &_sortby argument dynamically by setting a URL parameter, then you can adjust your Query snippet call to read the "sortby" $_GET variable:
+
+    [[!Query? &_sortby=`sortby:get`]]
+
+The following value modifiers included:
+
+ * get : causes the named value to read from the $_GET array.  $options = default value.
+ *  post : causes the named value to read from the $_POST array. $options = default value. 
+ *  decode : runs json_decode on the input. Useful if you need to pass an array as an argument.
+
+You can also supply your own Snippet names to be used as value modifiers. They should accept the following inputs:
+
+ *  $input : the value sent to the snippet.  E.g. in &_sortby=`xyz:get`, the $input is "xyz"
+ *  $options : any extra option. E.g. &_sortby=`xyz:get=123`, the $options is "123". These may be quoted any way you prefer.
+
+WARNING: use these with extreme caution! Query does not perform any data sanitization, so these could be exploited via SQL injection if you exposed a value that should not be exposed (like &_sql).
 
 = Examples =
 
