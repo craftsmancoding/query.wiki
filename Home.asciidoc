@@ -61,7 +61,7 @@ Find users whose usernames begin with "B":
 
     [[!Query? &_object=`modUser` &username:STARTS_WITH=`b`]]
     
-Paginate all manager events whose names begin with "namespace" and set a URL trigger to listed for $_GET['d'] to trigger
+Paginate all manager events whose names begin with "namespace" and set a URL trigger to listen for +$_GET['d'] +to trigger
 debugging information:
 
     [[!Query? &_object=`modManagerLog` &_limit=`10` &action:STARTS_WITH=`namespace` &_debug=`d:get=0`]]  
