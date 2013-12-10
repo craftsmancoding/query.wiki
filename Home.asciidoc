@@ -38,8 +38,8 @@ All control arguments begin with an underscore.
 
 You can provide operators to your filter arguments by altering the names of the parameters.  
 
-* LIKE: &pagetitle:LIKE=`xyz` would translate to pagetitle LIKE '%xyz%'
-* NOT_LIKE: &pagetitle:NOT_LIKE=`xyz` would translate to pagetitle NOT LIKE '%xyz%'
+* LIKE: &pagetitle:LIKE=\`xyz\` would translate to pagetitle LIKE '%xyz%'
+* NOT_LIKE: &pagetitle:NOT_LIKE=\`xyz\` would translate to pagetitle NOT LIKE '%xyz%'
 * STARTS_WITH: maps to like, but quotes input as 'value%'
 * ENDS_WITH: maps to like, but quotes input as '%value'
 * GT: greater than
