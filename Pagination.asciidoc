@@ -2,20 +2,20 @@ The Query snippet ties into its own pagination library.  Pagination formatting c
 
 ## Overview 
 
-`
-	<<First <<Prev 1 2 3 Next>> Last>>`
-	`\_____/ \____/ ^ ^ ^ \____/ \____/`
-	   `|       |   | | |    |      +----- lastTpl`
-	   `|       |   | | |    +------------ nextTpl`
-	   `|       |   | | +----------------- currentPageTpl`
-	   `|       |   +-+------------------- pageTpl`
-	   `|       +------------------------- prevTpl`
-	   `+--------------------------------- firstTpl`
 
-`\_________________________________________________/`
-                    `|`
-                    `+-------------------- outerTpl
-`
+    	<<First <<Prev 1 2 3 Next>> Last>>`
+    	`\_____/ \____/ ^ ^ ^ \____/ \____/`
+    	   `|       |   | | |    |      +----- lastTpl`
+    	   `|       |   | | |    +------------ nextTpl`
+    	   `|       |   | | +----------------- currentPageTpl`
+    	   `|       |   +-+------------------- pageTpl`
+    	   `|       +------------------------- prevTpl`
+    	   `+--------------------------------- firstTpl`
+    
+    `\_________________________________________________/`
+                        `|`
+                        `+-------------------- outerTpl
+
 
 * **lastTpl** : formats the link that jumps to the last page of results.
 * **nextTpl** : formats the link that jumps to the next page of results.
