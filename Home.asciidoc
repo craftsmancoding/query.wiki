@@ -8,7 +8,7 @@ The parameters passed to the *Query* Snippet are of two sorts: _filters_ and _co
 
 == Filter Arguments ==
 
-The filter arguments correspond exactly to the attribute names
+INFO: The filter arguments correspond exactly to the attribute names
 
  [[Query? &pagetitle=`Home`]]
  [[Query? &_object=`modUser` &username=`myuser`]]
