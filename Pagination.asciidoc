@@ -17,43 +17,51 @@ Here is a sample representation of some pagination links:
                         |
                         +-------------------- outerTpl
 
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
-
-**lastTpl** : formats the link that jumps to the last page of results.
-    <a href="[[~[[*id]]? &offset=`0`]]">&laquo; First</a> &nbsp;
-
-**nextTpl** : formats the link that jumps to the next page of results.
-    &nbsp;<a href="[[~[[*id]]? &offset=`[[+offset]]`]]">Last &raquo;</a>
-
-**currentPageTpl** : formats the indicator of the current page (usually not a link).
-    <a href="[[~[[*id]]? &offset=`[[+offset]]`]]">&lsaquo; Prev.</a>&nbsp;
-
-**pageTpl** : formats a link to a specific page of results.
-    &nbsp;<a href="[[~[[*id]]? &offset=`[[+offset]]`]]">Next &rsaquo;</a>
-
-**prevTpl** : formats a link that jumps to the previous page of results.
 
 **firstTpl** : formats a link that jumps to the first page of results.
 
+    <a href="[[~[[*id]]? &offset=`0`]]">&laquo; First</a> &nbsp;
+
+**lastTpl** : formats the link that jumps to the last page of results.
+
+    &nbsp;<a href="[[~[[*id]]? &offset=`[[+offset]]`]]">Last &raquo;</a>
+
+**prevTpl** : formats a link that jumps to the previous page of results.
+
+    <a href="[[~[[*id]]? &offset=`[[+offset]]`]]">&lsaquo; Prev.</a>&nbsp;
+
+**nextTpl** : formats the link that jumps to the next page of results.
+
+    &nbsp;<a href="[[~[[*id]]? &offset=`[[+offset]]`]]">Next &rsaquo;</a>
+
+**currentPageTpl** : formats the indicator of the current page (usually not a link).
+
+    &nbsp;<span>[[+page_number]]</span>&nbsp;
+
+**pageTpl** : formats a link to a specific page of results.
+
+    &nbsp;<a href="[[~[[*id]]? &offset=`[[+offset]]`]]">[[+page_number]]</a>&nbsp;
+
 **outerTpl** : formats the HTML that wraps the entire generated set of links.
+
+    <div id="pagination">[[+content]]<br/>
+	Page [[+current_page]] of [[+page_count]]<br/>
+	Displaying records [[+first_record]] thru [[+last_record]] of [[+record_count]]
+    </div>
 
 ## Placeholders
 
 * **extra**
-* base_url e.g. "/my/page?"
-* offset = 0
-* results_per_page 5
-* page_count
-* current_page
-* lowest_visible_page : page number of first visible page
-* highest_visible_page : page number of the last visible page
-* first_record : first record on the current page
-* last_record : last record on the current page
-* record_count : total number of pages
-* link_cnt : max number of page links
-* content : used in the outerTpl to contain the links
-* pagination_links : the final result
+* **base_url** e.g. "/my/page?"
+* **offset** = 0
+* **results_per_page** 5
+* **page_count**
+* **current_page**
+* **lowest_visible_page** : page number of first visible page
+* **highest_visible_page** : page number of the last visible page
+* **first_record** : first record on the current page
+* **last_record** : last record on the current page
+* **record_count** : total number of pages
+* **link_cnt** : max number of page links
+* **content** : used in the outerTpl to contain the links
+* **pagination_links** : the final result
