@@ -17,6 +17,9 @@ Here is a sample representation of some pagination links:
                         |
                         +-------------------- outerTpl
 
+### Formatting Strings
+
+You can copy the pagination config file from core/components/query/config/default.config.php
 
 **firstTpl** : formats a link that jumps to the first page of results.
 
@@ -51,6 +54,8 @@ Here is a sample representation of some pagination links:
 
 ## Placeholders
 
+When pagination links are created, the following placeholders are set:
+
 * **extra**
 * **base_url** e.g. "/my/page?"
 * **offset** = 0
@@ -65,3 +70,20 @@ Here is a sample representation of some pagination links:
 * **link_cnt** : max number of page links
 * **content** : used in the outerTpl to contain the links
 * **pagination_links** : the final result
+
+## Examples
+
+Here's a sample query on a custom data set:
+
+    [[!Query? 
+      &_pkg=`reviews;[[++core_path]]components/reviews/model/;axpr_` 
+      &_classname=`Reviews` 
+      &status=`approved` 
+      &_sortby=`created` 
+      &_sortdir=`DESC` 
+      &_tpl=`reviewTpl` 
+      &_limit=`5` 
+      &_offset=`offset:get` 
+      &_config=`athleticx`]]
+
+Note that the `_offset` parameter uses an input filter to read the offset parameter out of the generated URLs.
