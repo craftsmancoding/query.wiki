@@ -25,3 +25,19 @@ Here is a sample representation of some pagination links:
 * **prevTpl** : formats a link that jumps to the previous page of results.
 * **firstTpl** : formats a link that jumps to the first page of results.
 * **outerTpl** : formats the HTML that wraps the entire generated set of links.
+
+## Placeholders
+
+* extra
+* base_url e.g. "/my/page?"
+* offset = 0
+* results_per_page 5
+* page_count
+* current_page
+* lowest_visible_page : page number of first visible page
+* highest_visible_page : page number of the last visible page
+* first_record : first record on the current page
+* last_record : last record on the current page
+* record_count : total number of pages
+* link_cnt : max number of page links
+* content : used in the outerTpl to contain the links
