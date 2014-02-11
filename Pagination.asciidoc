@@ -100,4 +100,5 @@ We're using a custom config to format the pagination links.  Here's what it look
     	    Displaying [[+first_record]] thru [[+last_record]] of [[+record_count]] reviews',
     );
     ?>
+
 NOTE: that the `_offset` parameter uses an input filter to read the offset parameter out of the generated URLs.
