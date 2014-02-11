@@ -69,7 +69,7 @@ You can also supply your own Snippet names to be used as value modifiers. They s
  *  $input : the value sent to the snippet.  E.g. in &_sortby=`xyz:get`, the $input is "xyz"
  *  $options : any extra option. E.g. &_sortby=`xyz:get=123`, the $options is "123". These may be quoted any way you prefer.
 
-WARNING: use these with extreme caution! Query does not perform any data sanitization, so these could be exploited via SQL injection if you exposed a value that should not be exposed (like &_sql).
+WARNING: Use input filters with extreme caution! Query does not perform any data sanitization directly, so inputs could be exploited via SQL injection if you exposed a value that should not be exposed (like &_sql).
 
 = Examples =
 
