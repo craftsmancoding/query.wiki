@@ -14,8 +14,8 @@ Here is a sample representation of some pagination links:
     	   |       +------------------------- prevTpl
     	   +--------------------------------- firstTpl        
     \_________________________________________________/
-                        `|`
-                        `+-------------------- outerTpl
+                        |
+                        +-------------------- outerTpl
 
 
 * **lastTpl** : formats the link that jumps to the last page of results.
@@ -41,3 +41,4 @@ Here is a sample representation of some pagination links:
 * record_count : total number of pages
 * link_cnt : max number of page links
 * content : used in the outerTpl to contain the links
+* pagination_links : the final result
