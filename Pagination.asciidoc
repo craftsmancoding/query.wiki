@@ -5,15 +5,15 @@ The Query snippet ties into its own pagination library.  Pagination formatting c
 Here is a sample representation of some pagination links:
 
 
-    	<<First <<Prev 1 2 3 Next>> Last>>`
-    	`\_____/ \____/ ^ ^ ^ \____/ \____/`
-    	   `|       |   | | |    |      +----- lastTpl`
-    	   `|       |   | | |    +------------ nextTpl`
-    	   `|       |   | | +----------------- currentPageTpl`
-    	   `|       |   +-+------------------- pageTpl`
-    	   `|       +------------------------- prevTpl`
-    	   `+--------------------------------- firstTpl`        
-    `\_________________________________________________/`
+    	<<First <<Prev 1 2 3 Next>> Last>>
+    	\_____/ \____/ ^ ^ ^ \____/ \____/
+    	   |       |   | | |    |      +----- lastTpl
+    	   |       |   | | |    +------------ nextTpl
+    	   |       |   | | +----------------- currentPageTpl
+    	   |       |   +-+------------------- pageTpl
+    	   |       +------------------------- prevTpl
+    	   +--------------------------------- firstTpl        
+    \_________________________________________________/
                         `|`
                         `+-------------------- outerTpl
 
