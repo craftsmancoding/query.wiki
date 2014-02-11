@@ -76,14 +76,28 @@ When pagination links are created, the following placeholders are set:
 Here's a sample query on a custom data set:
 
     [[!Query? 
+      &status=`approved` 
       &_pkg=`reviews;[[++core_path]]components/reviews/model/;axpr_` 
       &_classname=`Reviews` 
-      &status=`approved` 
       &_sortby=`created` 
       &_sortdir=`DESC` 
       &_tpl=`reviewTpl` 
       &_limit=`5` 
       &_offset=`offset:get` 
-      &_config=`athleticx`]]
+      &_config=`myconfig`]]
 
-Note that the `_offset` parameter uses an input filter to read the offset parameter out of the generated URLs.
+We're using a custom config to format the pagination links.  Here's what it looks like:
+
+    <?php
+    return array (
+        'firstTpl'		=> '',
+        'lastTpl' 		=> '',
+        'prevTpl' 		=> '<a href="[[~[[*id]]? &offset=`[[+offset]]`]]">&lt;&nbsp;Prev.</a>&nbsp;',
+        'nextTpl' 		=> '&nbsp;<a href="[[~[[*id]]? &offset=`[[+offset]]`]]">Next.&nbsp;&rsaquo;</a>',
+        'currentPageTpl'=> '&nbsp;<span>[[+page_number]]</span>&nbsp;',
+        'pageTpl' 		=> '',
+        'outerTpl' 		=> '[[+content]]
+    	    Displaying [[+first_record]] thru [[+last_record]] of [[+record_count]] reviews',
+    );
+    ?>
+NOTE: that the `_offset` parameter uses an input filter to read the offset parameter out of the generated URLs.
