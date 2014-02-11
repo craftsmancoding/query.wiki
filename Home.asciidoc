@@ -19,7 +19,7 @@ The filter arguments correspond exactly to the attribute names
 All control arguments begin with an underscore. 
 
 * *_object* (optional) : the classname of the collection being published.  Default: modResource
-* *_pkg* (optional) : used when querying third-party custom tables. Passed to addPackage().
+* *_pkg* (optional) : used when querying third-party custom tables. Passed to addPackage(). You can pass a semi-colon-separate string: package_name; model_path; and optionally table_prefix  
 * *_tpl* (optional) : Chunk name used to format each row in the result set.
 * *_tplOuter* (optional) : Chunk name used to wrap the final result. 
 * *_limit* (optional) : limit the number of results returned. 
