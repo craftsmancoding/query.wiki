@@ -2,6 +2,8 @@ The Query snippet ties into its own pagination library.  Pagination formatting c
 
 ## Overview 
 
+Here is a sample representation of some pagination links:
+
 
     	<<First <<Prev 1 2 3 Next>> Last>>`
     	`\_____/ \____/ ^ ^ ^ \____/ \____/`
@@ -11,7 +13,7 @@ The Query snippet ties into its own pagination library.  Pagination formatting c
     	   `|       |   +-+------------------- pageTpl`
     	   `|       +------------------------- prevTpl`
     	   `+--------------------------------- firstTpl`
-    
+        
     `\_________________________________________________/`
                         `|`
                         `+-------------------- outerTpl
