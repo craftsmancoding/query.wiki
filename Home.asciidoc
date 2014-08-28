@@ -36,7 +36,7 @@ All control arguments begin with an underscore.
 
 = Operators =
 
-You can provide operators to your filter arguments by altering the names of the parameters.  
+You can provide operators to your filter arguments by altering the names of the parameters.  These are alphabetical versions of the operators defined by http://rtfm.modx.com/xpdo/2.x/class-reference/xpdoquery/xpdoquery.where[xPDO's Query classes].  The Snippet syntax requires that we avoid any symbols, so all the operators must be referenced by the following:
 
 * LIKE: &pagetitle:LIKE=\`xyz` would translate to pagetitle LIKE \'%xyz%'
 * NOT_LIKE: &pagetitle:NOT_LIKE=\`xyz` would translate to pagetitle NOT LIKE \'%xyz%'
