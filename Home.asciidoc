@@ -46,9 +46,18 @@ You can provide operators to your filter arguments by altering the names of the 
 * GTE: greater than or equal to
 * LT: less than
 * LTE: less than or equal to
+* E: equal
 * NE: not equal
 * IN: will split on commas in the the argument
 * NOT_IN: will split on commas in the argument
+
+== Filter Joining ==
+
+By default, your filter criteria are joined using "AND", e.g. get the books where title starts with "A" and author equals "Smith".  You can specify "OR:" as a condition on your parameter names.  For example if you want to retrieve pages using either template 3 or 4, you could use the IN argument, or use the "OR:" to join the filter paramaters:
+
+  [[Query? &template=`3` &OR:template:e=`4`]]
+
+Note that if you specify how your criteria are joined, you **must** specify an operator (e for equals).  By doing this, you create unique parameter names, so you do not suffer from overwriting conditions in the $scriptProperties array.
 
 == Input Value Modifiers ==
 
