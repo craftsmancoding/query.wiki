@@ -122,9 +122,9 @@ Get a specific list of Chunks:
 
 The Query Snippet sets several placeholders that you can use anywhere in your page or template or in our tplOuter.
 
-* `[[+page_count]] : integer count of the number of pages of results available
-* `[[+results]] : the actual list of results
-* `[[+pagination_links]] : links to other result pages.  This will be empty if there are no results or not enough results to require pagination.
+* `[[+page_count]]` : integer count of the number of pages of results available
+* `[[+results]]` : the actual list of results
+* `[[+pagination_links]]` : links to other result pages.  This will be empty if there are no results or not enough results to require pagination.
 
 = Limitations =
 
