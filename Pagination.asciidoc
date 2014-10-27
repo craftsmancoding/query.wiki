@@ -11,6 +11,9 @@ to set one of the following supported styles.
 
 Bland, no formatting.  Useful if you're writing your own CSS.
 
+<img src="https://github.com/craftsmancoding/query/raw/images/default.jpg">
+
+
 ### apple
 
 Tastes like Apple.
