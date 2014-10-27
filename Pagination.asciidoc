@@ -1,6 +1,32 @@
-The Query snippet ties into its own pagination library.  Pagination formatting can be subtly complex because it involves a handful of possible formatting chunks.
+The Query snippet ties into the [Craftsman Coding pagination library](https://github.com/craftsmancoding/pagination).
+Pagination formatting can be subtly complex because it involves a handful of possible formatting chunks.
 
-## Overview 
+## Styles
+
+The easiest way to change the appearance of your links is to use one of the built-in styles. Use the `style()` method
+to set one of the following supported styles.
+
+
+### default
+
+Bland, no formatting.  Useful if you're writing your own CSS.
+
+### apple
+
+Tastes like Apple.
+
+### digg
+
+Digg it.
+
+### Flickr
+
+And now...
+
+
+------------------------
+
+## Custom Formatting Overview
 
 Here is a sample representation of some pagination links:
 
