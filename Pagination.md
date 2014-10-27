@@ -1,5 +1,4 @@
-The Query snippet ties into the [Craftsman Coding Pagination Library](https://github.com/craftsmancoding/pagination)
-Pagination formatting can be subtly complex because it involves a handful of possible formatting chunks.
+The `Query` snippet ties into the [Craftsman Coding Pagination Library](https://github.com/craftsmancoding/pagination).
 
 ## Styles
 
@@ -33,8 +32,9 @@ Dig it.
 
 
 ------------------------
-
 ## Custom Formatting Overview
+
+Formatting can be complicated because it involves a handful of interrelated formatting strings.
 
 Here is a sample representation of some pagination links:
 
