@@ -28,6 +28,7 @@ All control arguments begin with an underscore.
 * *_page* (optional) : specifies the page number
 * *_offset* : specifies an offset number
 * *_sql* (optional) : Used to provide a raw database query. This causes the limit,offset,sortby,sortdir etc. parameters to be ignored. 
+* *_style* (optional): set a Pagination style (see https://github.com/craftsmancoding/pagination). Default: "default".
 * *_graph* (optional) : JSON hash used to join on related tables via http://rtfm.modx.com/xpdo/2.x/getting-started/using-your-xpdo-model/retrieving-objects/getcollectiongraph[getCollectionGraph()] 
 * *_select* (optional) : used to limit the columns selected and returned when querying on simple collections. Ignored when using _graph. Default: *
 * *_log_level* (optional) : You can optionally increase the logging level of this script. Defaults to the global System Setting.
