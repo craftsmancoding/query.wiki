@@ -119,6 +119,13 @@ Get a specific list of Chunks:
 
     [[!Query? &_object=`modChunk` &name:IN=`header,footer,meta`]] 
 
+Paginated output:
+
+    [[!Query? &_limit=10 &_style=`apple`
+            &_tpl=`<li><a href="[[~[[+id]]]]">[[+pagetitle]]</a></li>`
+            &_tplOuter=`<ul>[[+content]]</ul>[[+pagination_links ]]`
+            &_offset=`offset:get`]]
+
 = Placeholders =
 
 The Query Snippet sets several placeholders that you can use anywhere in your page or template or in our tplOuter.

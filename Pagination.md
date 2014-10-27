@@ -7,6 +7,15 @@ styles by setting the `&_style` argument:
 
     [[Query? &_style=`flickr`]]
 
+More commonly, however, you will also be specifying other formatting parameters and you must dynamically listen for the
+offset parameter in your URLs. Make sure you include the `[[+pagination_links]]` placeholder in the `&_tplOuter` or 
+somewhere on your page.  A more complete example might look like this:
+ 
+    [[!Query? &_limit=10 &_style=`apple` 
+        &_tpl=`<li><a href="[[~[[+id]]]]">[[+pagetitle]]</a></li>` 
+        &_tplOuter=`<ul>[[+content]]</ul>[[+pagination_links ]]` 
+        &_offset=`offset:get`]]
+
 
 ### default
 
