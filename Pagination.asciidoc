@@ -1,4 +1,4 @@
-The Query snippet ties into the [Craftsman Coding pagination library](https://github.com/craftsmancoding/pagination).
+The Query snippet ties into the https://github.com/craftsmancoding/pagination[Craftsman Coding pagination library]
 Pagination formatting can be subtly complex because it involves a handful of possible formatting chunks.
 
 ## Styles
@@ -10,6 +10,9 @@ to set one of the following supported styles.
 ### default
 
 Bland, no formatting.  Useful if you're writing your own CSS.
+
+![alt](https://github.com/craftsmancoding/query/raw/images/default.jpg)
+
 
 ### apple
 
