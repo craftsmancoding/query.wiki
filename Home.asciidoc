@@ -20,8 +20,8 @@ All control arguments begin with an underscore.
 
 * *_object* (optional) : the classname of the collection being queried.  Default: modResource
 * *_pkg* (optional) : used when querying third-party custom tables. Passed to addPackage(). You can pass a semi-colon-separate string: package_name; model_path; and optionally table_prefix  
-* *_tpl* (optional) : Chunk name used to format each row in the result set.
-* *_tplOuter* (optional) : Chunk name used to wrap the final result. 
+* *_tpl* (optional) : Chunk name or formatting string used to format each row in the result set.
+* *_tplOuter* (optional) : Chunk name or formatting string used to wrap the final result. 
 * *_limit* (optional) : limit the number of results returned. 
 * *_sortby* (optional) : Depends on the columns being queried.
 * *_sortdir* (optional) : Default ASC
