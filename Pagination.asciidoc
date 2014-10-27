@@ -9,22 +9,27 @@ to set one of the following supported styles.
 
 ### default
 
-Bland, no formatting.  Useful if you're writing your own CSS.
+Short and sweet with no embedded styles.  Start here if you want to use your own CSS.
 
-![alt](https://github.com/craftsmancoding/query/raw/images/default.jpg)
-
+![Default style](https://github.com/craftsmancoding/pagination/blob/master/screenshots/default.jpg "Default")
 
 ### apple
 
 Tastes like Apple.
 
+![Apple style](https://github.com/craftsmancoding/pagination/blob/master/screenshots/apple.jpg "Apple")
+
+
 ### digg
 
-Digg it.
+Dig it.
 
-### Flickr
+![Digg style](https://github.com/craftsmancoding/pagination/blob/master/screenshots/digg.jpg "Digg")
 
-And now...
+
+### flickr
+
+![Flickr style](https://github.com/craftsmancoding/pagination/blob/master/screenshots/flickr.jpg "Flickr")
 
 
 ------------------------
