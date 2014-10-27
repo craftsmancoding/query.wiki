@@ -4,7 +4,10 @@ Pagination formatting can be subtly complex because it involves a handful of pos
 ## Styles
 
 The easiest way to change the appearance of your links is to use one of the built-in styles. Use the `style()` method
-to set one of the following supported styles.
+to set one of the following supported styles.  You can choose any available style by setting the `&_style` argument
+to the `Query` Snippet:
+
+    [[Query? &_style=`flickr`]]
 
 
 ### default
@@ -31,6 +34,8 @@ Dig it.
 
 ![Flickr style](https://github.com/craftsmancoding/pagination/blob/master/screenshots/flickr.jpg "Flickr")
 
+
+> See the [Pagination Library](https://github.com/craftsmancoding/pagination) for the latest supported styles.
 
 ------------------------
 
