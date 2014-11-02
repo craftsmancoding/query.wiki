@@ -122,9 +122,13 @@ Get a specific list of Chunks:
 Paginated output:
 
     [[!Query? &_limit=10 &_style=`apple`
-            &_tpl=`<li><a href="[[~[[+id]]]]">[[+pagetitle]]</a></li>`
+            &_tpl=`myTpl`
             &_tplOuter=`<ul>[[+content]]</ul>[[+pagination_links ]]`
             &_offset=`offset:get`]]
+
+Where `myTpl` contains
+
+    <li><a href="[[~[[+id]]]]">[[+pagetitle]]</a></li>
 
 = Placeholders =
 
