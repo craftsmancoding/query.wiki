@@ -11,14 +11,14 @@ The parameters passed to the *Query* Snippet are of two sorts: _filters_ and _co
 NOTE: The raw names of the filter arguments correspond exactly to the attribute names of your objects, which can be thought of as the column names of the corresponding database table
 
  [[Query? &pagetitle=`Home`]]
- [[Query? &_object=`modUser` &username=`myuser`]]
+ [[Query? &_classname=`modUser` &username=`myuser`]]
 
 
 == Control Arguments ==
 
 All control arguments begin with an underscore. 
 
-* *_object* (optional) : the classname of the collection being queried.  Default: modResource
+* *_classname* (optional) : the classname of the collection being queried.  Default: modResource
 * *_pkg* (optional) : used when querying third-party custom tables. Passed to addPackage(). You can pass a semi-colon-separate string: package_name; model_path; and optionally table_prefix  
 * *_tpl* (optional) : Chunk name or formatting string used to format each row in the result set.
 * *_tplOuter* (optional) : Chunk name or formatting string used to wrap the final result. 
@@ -89,21 +89,21 @@ Fetch pages matching a certain template:
 
 Find users whose usernames begin with "B":
 
-    [[!Query? &_object=`modUser` &username:STARTS_WITH=`b`]]
+    [[!Query? &_classname=`modUser` &username:STARTS_WITH=`b`]]
     
 Paginate all manager events whose names begin with "namespace" and set a URL trigger to listen for $_GET['d']  to trigger
 debugging information:
 
-    [[!Query? &_object=`modManagerLog` &_limit=`10` &action:STARTS_WITH=`namespace` &_debug=`d:get=0`]]  
+    [[!Query? &_classname=`modManagerLog` &_limit=`10` &action:STARTS_WITH=`namespace` &_debug=`d:get=0`]]  
 
 Return JSON data so query can be used to supply an Ajax form:
 
-    [[!Query? &_object=`modChunk` &_limit=`10` &_view=`json`]]  
+    [[!Query? &_classname=`modChunk` &_limit=`10` &_view=`json`]]  
 
 
 Search for a range:
 
-    [[!Query? &_object=`Product` &price:GT=`100` &AND:price:LTE=`199`]]  
+    [[!Query? &_classname=`Product` &price:GT=`100` &AND:price:LTE=`199`]]  
 
 Quickly set up a search form by listening for post-data, and join on related tables:
 
@@ -112,12 +112,12 @@ Quickly set up a search form by listening for post-data, and join on related tab
         <input type="submit" value="Search" />
     </form>
     
-    [[!Query? &_object=`modUser` &_graph=`{"Profile":{}}` &_select=`id,username,Profile.email` &username:LIKE=`username:post`]] 
+    [[!Query? &_classname=`modUser` &_graph=`{"Profile":{}}` &_select=`id,username,Profile.email` &username:LIKE=`username:post`]] 
 
 
 Get a specific list of Chunks:
 
-    [[!Query? &_object=`modChunk` &name:IN=`header,footer,meta`]] 
+    [[!Query? &_classname=`modChunk` &name:IN=`header,footer,meta`]] 
 
 Paginated output:
 
