@@ -1,4 +1,7 @@
-The `Query` snippet ties into the [Craftsman Coding Pagination Library](https://github.com/craftsmancoding/pagination).
+The `Query` snippet ties into the [Craftsman Coding Pagination Library](https://github.com/craftsmancoding/pagination).  Before pagination links can be rendered, you must do two things: 
+
+1. You need to set a `&_limit` value: this will define the number of results you want to show per page
+1. Your query must return more than than number of results (i.e. you need to have multiple pages of results)
 
 ## Styles
 
