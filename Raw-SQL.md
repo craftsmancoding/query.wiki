@@ -6,6 +6,8 @@ This page centers around what you can do with the `&_sql` parameter, for example
 [[Query? &_sql=`SELECT NOW()`]]
 ````
 
+> **FORMATTING**: this page deals exclusively with utilizing the `&_sql` parameter. See the [[Home]] page for information on formatting your results.
+
 ## Limit and Offset
 
 Although the intention of the `&_sql` parameter is to allow you to execute an explicit SQL query, the `&_limit` and `&_offset` parameters are still evaluated because they are so commonly used for pagination.  If they are present, they **will cause LIMIT and/or OFFSET clauses to be appended to your query!**
@@ -41,4 +43,23 @@ This is a query we might use in an archival functionality: show all pages matchi
 ]]
 ```
 
-This isn't easy for the xPDO to do directly since we are leveraging special MySQL functions.  Remember that the `createdon` is stored as an integer (i.e. as a Unix timestamp), so it must be converted to a MySQL date before we can use MySQL date operators on it. 
+This isn't easy for the xPDO to do directly since we are leveraging a couple special MySQL functions: `YEAR` and `FROM_UNIXTIME`.  Remember that the `createdon` field is stored as an integer (a Unix timestamp), so it must be converted to a MySQL date before we can use MySQL date operators on it. 
+
+In this example, we are using a placeholder of `[[+query.year]]` to denote where we will insert a year.  To fill that placeholder, we use an input value filter on the `&year` input: `y:get=2011`.
+
+* `y` : denotes a key in either the `$_GET` or `$_POST` arrays.
+* `:get` : this is our "input modifier", which says to look inside the `$_GET` array for the preceding key.
+* `=2011` : this defines a default value for the input.  You can quote the value however you want or not at all.
+
+Note that the use of `&year` argument is purely arbitrary: the important thing is that it generates a corresponding placeholder with a "query." prefix.  The use of the `$_GET['y']` parameter is also arbitrary: we can listen for any parameter we want so long as it doesn't interfere with normal MODX operation (e.g. avoid `q` and `page`).
+
+To demonstrate that these were arbitrary choices, let's rewrite that same Snippet using different argument names:
+
+```php
+[[!Query? 
+    &_sql=`SELECT * FROM modx_site_content WHERE YEAR(FROM_UNIXTIME(createdon))=[[+query.pigs]]`
+    &pigs=`wings:get=2011`
+]]
+```
+
+In this case, using the `&pigs` argument name corresponds to a placeholder named `[[+query.pigs]]`.  Also our input modifier operates on a value of `wings`, so we are listening for values passed via `$_GET['wings']`.
