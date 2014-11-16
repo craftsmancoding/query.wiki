@@ -45,6 +45,8 @@ This is a query we might use in an archival functionality: show all pages matchi
 
 This isn't easy for the xPDO to do directly since we are leveraging a couple special MySQL functions: `YEAR` and `FROM_UNIXTIME`.  Remember that the `createdon` field is stored as an integer (a Unix timestamp), so it must be converted to a MySQL date before we can use MySQL date operators on it. 
 
+You would pass a value when linking to the page containing this snippet, e.g. `[[~123? y=`2012`]]`
+
 In this example, we are using a placeholder of `[[+query.year]]` to denote where we will insert a year.  To fill that placeholder, we use an input value filter on the `&year` input: `y:get=2011`.
 
 * `y` : denotes a key in either the `$_GET` or `$_POST` arrays.
@@ -63,3 +65,21 @@ To demonstrate that these were arbitrary choices, let's rewrite that same Snippe
 ```
 
 In this case, using the `&pigs` argument name corresponds to a placeholder named `[[+query.pigs]]`.  Also our input modifier operates on a value of `wings`, so we are listening for values passed via `$_GET['wings']`.
+
+### Example: Listing Pages from a single Month
+
+This is almost the same query as before -- it's also useful for powering archive pages.  Remember that we probably want to filter based on month _and year_.  Filtering by only month would return results for the given month during any calendar year.
+ 
+```php
+[[!Query? 
+    &_sql=`SELECT * FROM modx_site_content 
+        WHERE YEAR(FROM_UNIXTIME(createdon))=[[+query.year]] 
+        AND MONTH(FROM_UNIXTIME(createdon))=[[+query.month]]` 
+    &year=`y:get=2011` 
+    &month=`m:get=1`
+]]
+```
+
+Now when linking to the page containing this snippet, we must pass a `y` and `m` parameter:
+
+`[[~123? &y=`2012` &m=`12`]]`
