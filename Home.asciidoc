@@ -52,13 +52,22 @@ You can provide operators to your filter arguments by altering the names of the 
 * IN: will split on commas in the the argument
 * NOT_IN: will split on commas in the argument
 
+== Manually Set Operator ==
+
+If your Snippet syntax ever becomes too unwieldy or if you prefer not to specify your operators inline, you can specify the operator separately by in an argument that prefixes the column name with `_op_`.  
+
+For example, following two statements are equivalent:
+
+ [[Query? &pagetitle:LIKE=`San`]]
+ [[Query? &pagetitle=`San` &_op_pagetitle=`LIKE`]]
+
 == Filter Joining ==
 
 By default, your filter criteria are joined using "AND", e.g. get the books where title starts with "A" and author equals "Smith".  You can specify "OR:" as a condition on your parameter names.  For example if you want to retrieve pages using either template 3 or 4, you could use the IN argument, or use the "OR:" to join the filter paramaters:
 
   [[Query? &template=`3` &OR:template:e=`4`]]
 
-Note that if you specify how your criteria are joined, you **must** specify an operator (e for equals).  By doing this, you create unique parameter names, so you do not suffer from overwriting conditions in the $scriptProperties array.
+Note that if you specify how your criteria are joined, you **must** specify an operator after the column name (e.g. you must explicitly use `e` for equals or set another valid operator).
 
 == Input Value Modifiers ==
 
